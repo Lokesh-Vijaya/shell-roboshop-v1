@@ -15,14 +15,14 @@ fi
 
 mkdir -p $logs_folder
 
-echo "Script started execution at $(date +"%F %T")" &>> $logs_file
+echo "Script started execution at $(date +"%F %T")" 
 
 validate(){
     if [ $1 -ne 0 ]; then
-        echo -e "${2}..${R}FAILED${N}" | tee -a $logs_file
+        echo -e "${2}..${R}FAILED${N}" 
         exit 1
     else
-        echo -e "${2}..${G}SUCCESS${N}" | tee -a $logs_file
+        echo -e "${2}..${G}SUCCESS${N}" 
     fi
 }
 
@@ -30,11 +30,11 @@ validate(){
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "Adding mongo repo"
 
-dnf install mongodb-org -y &>> $logs_file
+dnf install mongodb-org -y 
 validate $? "Install MongDB"
 
-systemctl enable mongod &>> $logs_file
-systemctl start mongod &>> $logs_file
+systemctl enable mongod 
+systemctl start mongod 
 validate $? "Enable and start MongoDB"
 
 sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mongod.conf
