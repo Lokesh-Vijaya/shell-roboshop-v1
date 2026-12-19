@@ -62,7 +62,7 @@ systemctl enable catalogue
 systemctl start catalogue
 validate $? "Loading & Starting the service"
 
-cp $scripts_dir/mongo.repo /etc/yum.repos.d/mongo.repo
+cp "$scripts_dir/mongo.repo" /etc/yum.repos.d/mongo.repo
 
 dnf install mongodb-mongosh -y
 validate $? "installing the mongodb client"
