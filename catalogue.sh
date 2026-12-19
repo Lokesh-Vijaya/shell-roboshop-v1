@@ -67,7 +67,7 @@ cp $scripts_dir/mongo.repo /etc/yum.repos.d/mongo.repo
 dnf install mongodb-mongosh -y
 validte $? "installing the mongodb client"
 
-product_count=$(mongosh --host <MONGODB-SERVER-IPADDRESS> --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>>$logs_file)
+product_count=$(mongosh --host mongodb.$domain_name --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>>$logs_file)
 validate $? "Connecting to mongodb"
 
 if [ $product_count -eq 0 ]; then 
