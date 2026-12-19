@@ -25,10 +25,10 @@ validate(){
 
 dnf module disable redis -y
 dnf module enable redis:7 -y
-dnf install redis -y
+dnf install redis -y &>> $logs_file 
 validate $? "installing and enabling of redis:7 is"
 
-sed -i -e 's/^bind 127.0.0.1/bind 0.0.0.0' -e 's/^protected-mode yes/protected-mode no' /etc/redis/redis.conf
+sed -i -e 's/^bind 127.0.0.1/bind 0.0.0.0'  's/^protected-mode yes/protected-mode no' /etc/redis/redis.conf
 validate $? "bind and protected modes updatation is"
 
 systemctl enable redis
